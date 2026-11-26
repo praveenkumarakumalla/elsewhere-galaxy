@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a18">
+  <meta name="description" content="A little universe waiting for you. Explore strange worlds, find quiet wonders, and leave a constellation behind.">
+  <title>Somewhere, Among the Stars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Somewhere, Among the Stars home"><span class="brand-mark">✳</span><span>Elsewhere</span></a>
+    <nav aria-label="Main navigation"><a href="#worlds">Worlds</a><a href="#atlas">Field notes</a><a href="#make">Make a constellation</a></nav>
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle ambient sound" title="Toggle ambient sound">♫ <span>Sound off</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <canvas id="starfield" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> A small universe, made for wondering</p>
+        <h1 id="hero-title">Somewhere,<br>among the <em>stars.</em></h1>
+        <p class="hero-copy">There are places the maps forgot to name.<br>One of them has been waiting for you.</p>
+        <a class="button button-light" href="#worlds">Find your way in <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-coordinate">SECTOR 07&nbsp; / &nbsp;THE QUIET REACH</div>
+      <div class="scroll-cue"><span></span> DRIFT DOWN</div>
+    </section>
+
+    <section class="intro section-wrap" id="worlds">
+      <p class="eyebrow eyebrow-muted">No destination required</p>
+      <h2>Take the long way <em>around.</em></h2>
+      <p class="section-lede">The universe is generous with detours. Choose a light and see where it takes you.</p>
+    </section>
+
+    <section class="world-grid section-wrap" aria-label="Explore distant worlds">
+      <button class="world-card world-ember" data-world="ember">
+        <span class="world-number">01 / WARM SIDE</span><span class="orb orb-ember"></span>
+        <span class="world-info"><span><strong>The Ember Sea</strong><small>Where the horizon never cools</small></span><span class="arrow">↗</span></span>
+      </button>
+      <button class="world-card world-morrow" data-world="morrow">
+        <span class="world-number">02 / BLUE HOUR</span><span class="orb orb-morrow"></span>
+        <span class="world-info"><span><strong>Morrow’s Garden</strong><small>Flowers that remember the rain</small></span><span class="arrow">↗</span></span>
+      </button>
+      <button class="world-card world-hush" data-world="hush">
+        <span class="world-number">03 / FAR OUT</span><span class="orb orb-hush"></span>
+        <span class="world-info"><span><strong>The Hush Between</strong><small>A moon that listens back</small></span><span class="arrow">↗</span></span>
+      </button>
+    </section>
+
+    <section class="story section-wrap" id="atlas">
+      <div class="story-art"><div class="story-moon"></div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="tiny-star">✦</span><span class="story-caption">FIELD NOTE No. 018 — FOUND, NOT SENT</span></div>
+      <div class="story-text"><p class="eyebrow eyebrow-muted">A note from the outer dark</p><h2>Light keeps<br>its <em>own time.</em></h2><p>It leaves a star long before it finds you. Maybe that is what hope is: something already on its way, even when the sky looks empty.</p><button class="text-link" id="surpriseNote">Find another note <span>↗</span></button></div>
+    </section>
+
+    <section class="make section-wrap" id="make">
+      <div class="make-heading"><p class="eyebrow eyebrow-muted">Your mark on the dark</p><h2>Leave a little <em>light.</em></h2><p>Tap the stars to join them. Give your constellation a name and it will stay here for your next visit.</p></div>
+      <div class="sky-board" id="skyBoard" role="application" aria-label="Interactive star map. Select stars to connect them into a constellation."><canvas id="constellation"></canvas><div class="sky-hint" id="skyHint">Choose at least three stars</div></div>
+      <form class="name-form" id="constellationForm"><label class="sr-only" for="constellationName">Name your constellation</label><input id="constellationName" maxlength="24" placeholder="Name this constellation" autocomplete="off"><button class="button button-outline" type="submit">Keep this light <span>→</span></button></form>
+      <p class="saved-note" id="savedNote" aria-live="polite"></p>
+    </section>
+
+    <section class="closing"><div class="closing-stars" aria-hidden="true">✦　·　　 ·　　 ✧　　·</div><p>Wherever you are, you are already in the universe.</p><a class="back-top" href="#top">Back to the beginning ↑</a></section>
+  </main>
+
+  <dialog class="world-dialog" id="worldDialog"><button class="dialog-close" aria-label="Close">×</button><p class="eyebrow" id="dialogEyebrow"></p><h2 id="dialogTitle"></h2><p id="dialogCopy"></p><button class="button button-light dialog-drift">Keep wandering <span>↗</span></button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
